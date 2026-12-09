@@ -1,0 +1,24 @@
+.venv
+__pycache__
+*.pyc
+*.pyo
+*.pyd
+.Python
+.git
+.gitignore
+.env
+venv/
+.venv/
+.pytest_cache/
+*.log
+logs/
+.DS_Store
+
+# Docker
+Dockerfile*
+docker-compose*
+.docker/
+
+# Temporary files
+tmp/
+temp/

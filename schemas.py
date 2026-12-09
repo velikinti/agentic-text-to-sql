@@ -1,4 +1,4 @@
-from pydantic import BaseModel, EmailStr, Field
+from pydantic import BaseModel, Field
 
 
 
@@ -7,12 +7,16 @@ from pydantic import BaseModel, EmailStr, Field
 # --------------------------------------------------
 
 class LoginRequest(BaseModel):
-    email: EmailStr
-    password: str = Field(min_length=1, max_length=256)
+    username: str
+    password: str
 
 
 class RefreshRequest(BaseModel):
-    refresh_token: str = Field(min_length=1, max_length=512)
+    refresh_token: str
+
+class LogoutRequest(BaseModel):
+    username: str
+    access_token: str
 
 
 class TokenResponse(BaseModel):

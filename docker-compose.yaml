@@ -1,0 +1,38 @@
+services:
+  db:
+    image: postgres:17-alpine
+    container_name: text-to-sql-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${SQL_DB_USER}
+      POSTGRES_PASSWORD: ${SQL_DB_PASSWORD}
+      POSTGRES_DB: ${SQL_DB_NAME}
+    ports:
+      - "${SQL_DB_PORT:-5432}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${SQL_DB_USER} -d ${SQL_DB_NAME}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+  api:
+    build:
+      context: "."
+      dockerfile: Dockerfile
+    container_name: text-to-sql-api
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    environment:
+      SQL_DB_HOST: host.docker.internal
+      SQL_DB_PORT: 5432
+      SQL_OLLAMA_URL: http://host.docker.internal:11434
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
