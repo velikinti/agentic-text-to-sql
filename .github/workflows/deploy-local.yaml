@@ -1,0 +1,29 @@
+name: Deploy to Local Machine
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: self-hosted
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Copy local .env file
+        shell: powershell
+        run: |
+          if (Test-Path "C:\projects\TextToSQL\.env") {
+            Copy-Item "C:\projects\TextToSQL\.env" ".env" -Force
+          } else {
+            Write-Error "Missing C:\projects\TextToSQL\.env file."
+            exit 1
+          }
+
+      - name: Build and restart containers
+        shell: powershell
+        run: |
+          docker compose up -d --build
+          docker image prune -f
